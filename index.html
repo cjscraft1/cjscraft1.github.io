@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CJS CRAFT LLC | Premium Retail & Distribution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff3e1d; 
+            --secondary-color: #ffffff;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-light-accent: #1f1f1f;
+            --text-grey: #a0a0a0;
+            --text-light: #ececec;
+            --border-color: #333333;
+            --transition-speed: 0.3s;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-speed);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: var(--bg-dark);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            transition: padding 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn-header {
+            padding: 10px 24px;
+            font-size: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Changed to a dark sports stadium/arena image */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-1.2.1&auto=format&fit=crop&w=1956&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 14px;
+            animation: fadeInDown 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-grey);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+        }
+
+        /* Section Global */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header span {
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            max-width: 600px;
+        }
+
+        /* About Us */
+        .about-section {
+            background-color: var(--bg-dark);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .about-image:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--primary-color);
+            z-index: -1;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: var(--text-grey);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-content .highlight {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 25px;
+            display: block;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 20px;
+        }
+
+        /* Services */
+        .services-section {
+            background-color: var(--bg-card);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-light-accent);
+            padding: 40px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .service-number {
+            font-size: 60px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: 'Oswald', sans-serif;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-grey);
+            font-size: 15px;
+        }
+
+        /* Why Choose Us / Benefits */
+        .benefits-section {
+            /* Changed to a neutral dark nature/outdoor image to represent hobbies/sports */
+            background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        .benefits-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 10, 0.9);
+        }
+
+        .benefits-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .benefit-item {
+            text-align: left;
+            padding-right: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .benefit-item:last-child {
+            border-right: none;
+        }
+
+        .benefit-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .benefit-item p {
+            color: var(--text-grey);
+            font-size: 15px;
+        }
+
+        .benefit-icon-wrapper {
+            margin-bottom: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Process Section */
+        .process-section {
+            background-color: var(--bg-dark);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 60%;
+            width: 80%;
+            height: 2px;
+            background: repeating-linear-gradient(to right, var(--border-color) 0, var(--border-color) 10px, transparent 10px, transparent 20px);
+            z-index: 0;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--secondary-color);
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .step-number {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .process-step p {
+            color: var(--text-grey);
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-light-accent) 100%);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-text h2 {
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        .cta-text p {
+            color: var(--text-grey);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .footer-contact-item {
+            margin-bottom: 15px;
+            color: var(--text-grey);
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .footer-contact-item:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-contact-item span {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #555;
+            font-size: 13px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 600px;
+            padding: 50px;
+            position: relative;
+            border: 1px solid var(--border-color);
+            transform: translateY(50px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-grey);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-grey);
+            font-weight: 600;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background-color: #0a0a0a;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            color: var(--text-light);
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 56px;
+            }
+            .container {
+                padding: 0 30px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .process-step::after {
+                display: none;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .benefit-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding-bottom: 20px;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 0;
+            }
+            .nav-wrapper {
+                flex-direction: row;
+            }
+            nav {
+                display: none; 
+            }
+            .mobile-menu-btn {
+                display: block;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-flex {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .modal-container {
+                padding: 30px;
+                width: 90%;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <div class="logo">
+                CJS<span>CRAFT</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#benefits">Why Us</a></li>
+                    <li><a href="#process">Process</a></li>
+                </ul>
+            </nav>
+            <button class="btn contact-btn-header" onclick="openModal()">Get in Touch</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Tampa, FL Based Retailer</span>
+            <h1>FUELING YOUR PASSIONS &<br>CREATIVE PURSUITS</h1>
+            <p>From high-performance sporting goods to rare musical instruments and intricate hobby kits. We curate excellence for the dedicated enthusiast.</p>
+            <div class="hero-buttons">
+                <button class="btn" onclick="document.getElementById('services').scrollIntoView()">Explore Catalog</button>
+                <button class="btn btn-outline" onclick="openModal()">Partner With Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <div class="section-header" style="margin-bottom: 30px;">
+                        <span>Who We Are</span>
+                        <h2>CJS CRAFT LLC</h2>
+                    </div>
+                    <span class="highlight">
+                        We bridge the gap between premium manufacturers and the end-user enthusiasts who demand quality.
+                    </span>
+                    <p>
+                        Based in the vibrant heart of Tampa, CJS CRAFT LLC was founded with a singular mission: to supply specialized communities with the tools they need to excel. Whether it is on the field, in the studio, or at the workbench, our inventory is selected with an obsessive attention to detail.
+                    </p>
+                    <p>
+                        We understand that a musician’s instrument is an extension of their soul, just as an athlete’s gear is critical to their performance. Our team comprises industry experts who verify the authenticity and quality of every item that passes through our logistics center at Orange Grove Drive. We are not just retailers; we are curators of lifestyle and hobby excellence.
+                    </p>
+                    <p>
+                        By focusing on niche markets within sporting goods and musical instruments, we provide a level of knowledge and service that generalist retailers simply cannot match.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <!-- Changed to a craftsman working on a guitar/instrument -->
+                    <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Craftsman working on instrument">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <span>Our Expertise</span>
+                <h2>WHAT WE OFFER</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <!-- Simple SVG Icon representing Sports -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+                    <h3>Sporting Goods Retail</h3>
+                    <p>We source high-performance equipment for competitive team sports and individual training. From protective gear to regulation-standard balls and bats, our inventory focuses on durability and professional specifications designed for serious athletes.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <!-- Simple SVG Icon representing Music -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    </div>
+                    <h3>Musical Instruments</h3>
+                    <p>Our collection ranges from entry-level acoustic instruments to professional-grade electronic setups. We meticulously inspect every guitar, keyboard, and percussion unit to ensure tonal quality and structural integrity before it reaches the customer.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <!-- Simple SVG Icon representing Hobby -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3>Hobbyist Supplies</h3>
+                    <p>Catering to the detailed world of modeling and crafting. We supply precision tools, rare model kits, and high-quality paints and adhesives required for advanced hobby projects, ensuring you have exactly what you need to create your masterpiece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits-section">
+        <div class="benefits-container container">
+            <div class="section-header">
+                <span>Why Choose CJS Craft</span>
+                <h2>THE CJS ADVANTAGE</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h3>Authenticity Guaranteed</h3>
+                    <p>In a market flooded with replicas, we stand by the authenticity of every brand we retail. Direct relationships with manufacturers ensure you get the real deal.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3>Expert Curation</h3>
+                    <p>We don't sell everything; we sell the best. Our catalog is curated by specialists who understand the nuance of a balanced bat or the resonance of a woodwind.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon-wrapper">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h3>Efficient Logistics</h3>
+                    <p>Located in Tampa with optimized warehousing, we ensure rapid processing and secure packaging for delicate instruments and sporting gear alike.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process-section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span>How We Work</span>
+                <h2 style="margin: 0 auto;">OUR RETAIL PROCESS</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <h3>Selection & Inspection</h3>
+                    <p>We rigorously review market trends and inspect supplier inventory to select only top-tier products for our catalog.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <h3>Secure Warehousing</h3>
+                    <p>Inventory is stored in our climate-controlled Tampa facility to maintain the integrity of wood instruments and materials.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <h3>Direct Fulfillment</h3>
+                    <p>Orders are picked, packed with protective materials, and shipped directly to the customer with full tracking transparency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-flex">
+                <div class="cta-text">
+                    <h2>Ready to upgrade your gear?</h2>
+                    <p>Contact us for bulk orders, specific instrument inquiries, or partnership opportunities.</p>
+                </div>
+                <button class="btn" onclick="openModal()">Contact Support</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    CJS<span>CRAFT</span>
+                </div>
+                
+                <div class="footer-contact-item">
+                    <span>Corporate Address</span>
+                    10317 Orange Grove Dr, Tampa, FL 33618
+                </div>
+                
+                <div class="footer-contact-item">
+                    <span>Email Inquiries</span>
+                    <a href="mailto:main@cjscraft.pro">main@cjscraft.pro</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 CJS CRAFT LLC. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            
+            <div id="formContent">
+                <h3 style="margin-bottom: 20px; color: #fff;">Send a Message</h3>
+                <p style="color: #a0a0a0; margin-bottom: 30px; font-size: 14px;">
+                    Fill out the form below to reach our sales or support team. We typically respond within 24 business hours.
+                </p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" required placeholder="name@company.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <select class="form-input" style="cursor: pointer;">
+                            <option>General Inquiry</option>
+                            <option>Product Availability</option>
+                            <option>Wholesale/B2B</option>
+                            <option>Order Support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">&#10003;</div>
+                <h3 style="color: #fff; margin-bottom: 10px;">Message Sent!</h3>
+                <p style="color: #a0a0a0; margin-bottom: 20px;">Thank you for contacting CJS CRAFT LLC. We have received your inquiry and will get back to you shortly at the email provided.</p>
+                <button class="btn btn-outline" onclick="closeModal()">Close Window</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('contactModal');
+        const formContent = document.getElementById('formContent');
+        const successMessage = document.getElementById('successMessage');
+        const form = document.getElementById('contactForm');
+
+        function openModal() {
+            modal.classList.add('active');
+            // Reset form state when opening
+            formContent.style.display = 'block';
+            successMessage.style.display = 'none';
+            form.reset();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Form Submission Logic (Simulation)
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate processing delay
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Sending...";
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                formContent.style.display = 'none';
+                successMessage.style.display = 'block';
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }, 1000);
+        });
+
+        // Sticky Header Logic
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation Logic (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to sections
+        document.querySelectorAll('.service-card, .benefit-item, .process-step, .about-content').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
